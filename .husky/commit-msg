@@ -1,0 +1,22 @@
+# =============================================================================
+# Commit Message Hook (Husky v9+)
+# =============================================================================
+# Validates commit messages follow conventional commit format.
+# See: https://www.conventionalcommits.org/
+# Skip with: HUSKY=0 git commit -m "message"
+
+pnpm commitlint --edit "$1" || {
+  echo ""
+  echo "❌ Commit message does not follow conventional commit format."
+  echo ""
+  echo "📝 Format: <type>(<scope>): <description>"
+  echo ""
+  echo "📋 Types: feat, fix, docs, style, refactor, perf, test, build, ci, chore"
+  echo ""
+  echo "💡 Examples:"
+  echo "   feat(button): add loading state variant"
+  echo "   fix(input): handle empty value on blur"
+  echo "   docs: update storybook usage guide"
+  echo ""
+  exit 1
+}

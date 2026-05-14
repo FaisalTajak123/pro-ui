@@ -1,0 +1,22 @@
+# =====================================================
+# Prettier Ignore File
+# =====================================================
+# This file specifies patterns for files and directories
+# that should be ignored by Prettier formatting.
+# =====================================================
+
+# Dependencies / build outputs
+node_modules/
+dist/
+storybook-static/
+coverage/
+
+# Lock files (auto-generated)
+pnpm-lock.yaml
+
+# Minified assets
+*.min.js
+*.min.css
+
+# GitHub
+.github/CODEOWNERS

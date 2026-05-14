@@ -1,0 +1,11 @@
+# =============================================================================
+# Pre-Commit Hook (Husky v9+)
+# =============================================================================
+# Runs lint-staged (formatting + linting) on staged files.
+# Secret detection handled by Gitleaks + TruffleHog in CI.
+# Skip with: HUSKY=0 git commit -m "message"
+
+pnpm lint-staged || {
+  echo "❌ Pre-commit linting failed. Review changes and try again."
+  exit 1
+}

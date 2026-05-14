@@ -1,0 +1,9 @@
+/**
+ * Public package stylesheet entry point.
+ *
+ * Consuming apps are expected to import Tailwind CSS, configure DaisyUI, and
+ * then import this file from their root stylesheet.
+ */
+
+@import './foundation.css';
+@import './components.css';

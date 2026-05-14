@@ -1,0 +1,53 @@
+# =====================================================
+# Root .gitignore
+# =====================================================
+# This file contains global patterns for the repository.
+# =====================================================
+
+# Operating System
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# IDE / Editors
+.idea/
+# .vscode/ is tracked (shared settings for the team)
+.vscode/*.log
+
+# Logs
+*.log
+pnpm-debug.log*
+*storybook.log
+
+# Environment Files
+.env
+.env.*
+!**/.env.example
+
+# Secrets / Certificates
+*.pem
+*.key
+*.crt
+
+# Build Output
+dist/
+storybook-static/
+.cache/
+tmp/
+tsconfig.tsbuildinfo
+
+# Node.js
+node_modules/
+.vite/
+
+# Testing / Coverage
+coverage/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Changeset generated files (not committed)
+.changeset/*.md
+!.changeset/README.md
+!.changeset/config.json

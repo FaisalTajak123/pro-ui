@@ -1,0 +1,35 @@
+{
+  "recommendations": [
+    // JavaScript / TypeScript
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "yoavbls.pretty-ts-errors",
+
+    // Testing
+    "ms-playwright.playwright",
+
+    // Git / GitHub
+    "eamodio.gitlens",
+    "github.vscode-pull-request-github",
+    "github.vscode-github-actions",
+
+    // AI
+    "github.copilot",
+    "github.copilot-chat",
+
+    // Data / Config
+    "mikestead.dotenv",
+    "redhat.vscode-yaml",
+
+    // Frontend
+    "bradlc.vscode-tailwindcss",
+
+    // Markdown
+    "bierner.markdown-emoji",
+    "bierner.markdown-mermaid",
+
+    // Misc
+    "pkief.material-icon-theme",
+    "streetsidesoftware.code-spell-checker"
+  ]
+}

@@ -1,0 +1,31 @@
+# =====================================================
+# Root .gitattributes
+# =====================================================
+# This file defines attributes for files in the repository.
+# =====================================================
+
+# Line endings (LF everywhere)
+* text=auto eol=lf
+*.ts text
+*.tsx text
+*.js text
+*.jsx text
+*.json text
+
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.bin binary
+
+
+# GitHub Linguist
+src/** linguist-language=TypeScript
+
+
+# Merge strategies
+package.json merge=union

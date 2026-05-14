@@ -1,0 +1,50 @@
+/**
+ * Shared foundation styles for consuming apps.
+ *
+ * This file intentionally does not import Tailwind CSS or configure DaisyUI.
+ * Those responsibilities belong to the consuming app.
+ */
+
+@theme {
+  /*
+   * Semantic z-index scale.
+   * Generates Tailwind utilities: z-dropdown, z-sticky, z-overlay, z-modal, z-popover, z-tooltip.
+   */
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-overlay: 1300;
+  --z-modal: 1400;
+  --z-popover: 1500;
+  --z-tooltip: 1600;
+}
+
+@layer base {
+  /*
+   * Guarantee a visible focus ring for keyboard navigation across all components
+   * and themes. :focus-visible is suppressed for mouse/touch by the browser
+   * automatically, so this does not affect pointer-driven interactions.
+   *
+   * Component-level DaisyUI focus styles (at @layer components) override this
+   * for elements that already have their own treatment.
+   */
+  :focus-visible {
+    outline: 2px solid var(--color-primary, currentColor);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Shared low-level utilities belong here when they are truly cross-app. */
+}

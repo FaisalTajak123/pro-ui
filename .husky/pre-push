@@ -1,0 +1,58 @@
+# ===========================================================================
+# Pre-Push Hook (Husky v9+)
+# ===========================================================================
+# Validates branch naming and runs type checking + tests before push.
+# Skip with: HUSKY=0 git push
+
+# ===========================================================================
+# Branch Name Validation
+# ===========================================================================
+branch_name=$(git rev-parse --abbrev-ref HEAD)
+
+# Allow protected branches
+if [ "$branch_name" = "main" ] || [ "$branch_name" = "develop" ] || [ "$branch_name" = "HEAD" ]; then
+  : # Allow these branches
+else
+  # Enforce: <type>/<description> or dependabot/* or renovate/*
+  valid_pattern="^(feature|fix|chore|docs|refactor|perf|test|release|hotfix|dependabot|renovate)/[a-z0-9._-]+$"
+
+  if ! echo "$branch_name" | grep -qE "$valid_pattern"; then
+    echo "❌ Invalid branch name: $branch_name"
+    echo ""
+    echo "📝 Branch names must follow: <type>/<description>"
+    echo ""
+    echo "📋 Valid types:"
+    echo "   feature/  - New features"
+    echo "   fix/      - Bug fixes"
+    echo "   chore/    - Maintenance tasks"
+    echo "   docs/     - Documentation only"
+    echo "   refactor/ - Code refactoring"
+    echo "   perf/     - Performance improvements"
+    echo "   test/     - Adding/fixing tests"
+    echo "   release/  - Release preparation"
+    echo "   hotfix/   - Production hotfixes"
+    echo ""
+    echo "💡 Example: feature/add-select-component"
+    exit 1
+  fi
+fi
+
+# ===========================================================================
+# Type Check
+# ===========================================================================
+echo "🔍 Running type check..."
+pnpm typecheck || {
+  echo "❌ Type check failed. Fix type errors before pushing."
+  exit 1
+}
+
+# ===========================================================================
+# Run Tests
+# ===========================================================================
+echo "🧪 Running tests..."
+pnpm test:run || {
+  echo "❌ Tests failed. Fix failing tests before pushing."
+  exit 1
+}
+
+echo "✅ All checks passed!"

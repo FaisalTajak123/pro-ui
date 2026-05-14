@@ -1,0 +1,21 @@
+{
+  // Formatting
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "prettier.requireConfig": true,
+
+  // ESLint (flat config)
+  "eslint.useFlatConfig": true,
+
+  // File associations
+  "files.associations": {
+    ".husky/*": "shellscript",
+    "commit-msg": "shellscript",
+    "pre-commit": "shellscript",
+    "pre-push": "shellscript"
+  },
+
+  // YAML
+  "yaml.validate": true,
+  "yaml.exclude": ["**/.husky/**"]
+}

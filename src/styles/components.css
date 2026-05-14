@@ -1,0 +1,11 @@
+/**
+ * Shared component-layer styles for consuming apps.
+ *
+ * Most component styling is expressed through Tailwind and DaisyUI class usage
+ * in React components. This file exists for shared component CSS that cannot be
+ * expressed cleanly at the component call site.
+ */
+
+@layer components {
+  /* Shared component recipes belong here when CSS is the right abstraction. */
+}

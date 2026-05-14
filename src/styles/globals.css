@@ -1,0 +1,25 @@
+/**
+ * Internal development stylesheet for Storybook and local package work.
+ *
+ * This file is not the consumer contract. It bootstraps Tailwind and DaisyUI
+ * for internal development, then imports the same package CSS assets that are
+ * published for consumers.
+ */
+
+@import 'tailwindcss';
+
+@plugin "@tailwindcss/typography";
+@plugin "daisyui" {
+  themes:
+    light --default,
+    dark,
+    corporate,
+    business,
+    nord,
+    sunset;
+  root: ':root';
+  include: all;
+  logs: false;
+}
+
+@import './styles.css';
